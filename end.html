@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      display: grid;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 60px 1fr;
+      height: 100vh;
+    }
+    .sidebar {
+      grid-area: sidebar;
+      background: #282c34;
+      color: white;
+      padding: 20px;
+    }
+    .header {
+      grid-area: header;
+      background: #61dafb;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .main {
+      grid-area: main;
+      background: #f5f5f5;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    @media (max-width: 800px) {
+      .container {
+        grid-template-areas:
+          "header"
+          "main";
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <h2>Courses</h2>
+      <ul>
+        <li>Mathematics</li>
+        <li>Science</li>
+        <li>History</li>
+        <li>English</li>
+      </ul>
+    </div>
+    <div class="header">
+      <span>Student Dashboard</span>
+      <span>Notifications</span>
+    </div>
+    <div class="main">
+      <div class="card">
+        <h3>Marks Overview</h3>
+        <p>Math: 90</p>
+        <p>Science: 82</p>
+      </div>
+      <div class="card">
+        <h3>Quick Stats</h3>
+        <p>Completed Assignments: 15</p>
+        <p>Pending Assignments: 2</p>
+      </div>
+      <div class="card">
+        <h3>Recent Activities</h3>
+        <p>Last login: 2 hours ago</p>
+        <p>Marked assignment submitted</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
